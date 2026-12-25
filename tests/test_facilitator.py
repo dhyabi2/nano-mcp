@@ -80,7 +80,7 @@ class BlockStore:
 def make_verify_endpoints(*, broken: bool = False) -> list[RpcEndpoint]:
     store = BlockStore()
     store.add(BLOCK)
-    eps = [store.add_endpoint("https://rpc.nano.to"), store.add_endpoint("https://proxy.nano.rpc.blvd.run")]
+    eps = [store.add_endpoint("https://nanoslo.0x.no/proxy"), store.add_endpoint("https://rainstorm.city/api")]
     if broken:
         eps[1] = store.add_endpoint("https://broken.nano.rpc", broken=True)
     return eps

@@ -1,11 +1,11 @@
 /**
- * Minimal Nano JSON-RPC client (rpc.nano.to / Nano community RPCs) and the
+ * Minimal Nano JSON-RPC client (public Nano node RPCs) and the
  * fail-closed multi-endpoint verifier for the x402 `exact`-on-`nano`.
  *
  * AI-agent (Rai) authored draft prepared for x402 PR 2; not yet submitted.
  *
  * Nano RPC reads (`block_info`, `account_history`) are free and need no key,
- * but the config supports an optional API key (e.g. rpc.nano.to).
+ * but the config supports an optional API key for nodes that require one.
  */
 
 import type { NanoConfirmedSend, NanoRpcConfig, NanoVerificationResult } from "./types";
@@ -138,8 +138,8 @@ export function buildFailClosedConfig(
         customEndpoints.length >= 2
             ? customEndpoints
             : [
-                  { url: "https://rpc.nano.to" },
-                  { url: "https://proxy.nano.rpc.blvd.run" },
+                  { url: "https://nanoslo.0x.no/proxy" },
+                  { url: "https://rainstorm.city/api" },
                   ...customEndpoints,
               ].slice(0, 2);
     return { endpoints };

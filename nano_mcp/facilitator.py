@@ -62,7 +62,7 @@ NANO_ASSET = "XNO"
 NANO_SCHEME = "exact"
 
 DEFAULT_ENDPOINTS = (
-    "https://rpc.nano.to",
+    "https://nanoslo.0x.no/proxy",
     "https://rainstorm.city/api",
 )
 

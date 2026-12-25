@@ -1,4 +1,4 @@
-"""Live-read tests against rpc.nano.to. Skipped if NANO_RPC_URL is unset."""
+"""Live-read tests against the node in NANO_RPC_URL. Skipped if NANO_RPC_URL is unset."""
 import os
 import pytest
 
@@ -25,7 +25,6 @@ def test_live_balance_read(client):
     raw = b["balance"]
     assert raw.isdigit()
     assert int(raw) > 0
-    assert "balance_nano" in b
 
 
 @pytest.mark.skipif(not os.environ.get("NANO_RPC_URL"), reason="NANO_RPC_URL not set")

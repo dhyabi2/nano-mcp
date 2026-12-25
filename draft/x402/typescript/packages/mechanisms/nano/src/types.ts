@@ -27,16 +27,16 @@ export const NANO_BLOCK_HASH_HEX_LEN = 64;
 
 /** Independence-defined typical public Nano RPC endpoints (reads are free). */
 export const NANO_PUBLIC_RPC_ENDPOINTS = [
-    "https://rpc.nano.to",
-    "https://proxy.nano.rpc.blvd.run",
-    "https://rpc.nano.community",
+    "https://nanoslo.0x.no/proxy",
+    "https://rainstorm.city/api",
+    "https://node.somenano.com/proxy",
 ] as const;
 
 /** A single RPC endpoint definition. */
 export interface NanoRpcEndpoint {
     /** Absolute URL of a Nano-compatible JSON-RPC endpoint. */
     url: string;
-    /** Optional API key header value (e.g. for rpc.nano.to). */
+    /** Optional API key header value, for nodes that require one. */
     apiKey?: string;
 }
 

@@ -1,7 +1,7 @@
 [project]
 name = "nano-mcp"
 version = "0.1.0"
-description = "MCP server + SDK so any AI agent can hold XNO (Nano) and pay per API call, transacting through rpc.nano.to."
+description = "MCP server + SDK so any AI agent can hold XNO (Nano) and pay per API call, reading through a keyless public Nano node."
 readme = "README.md"
 license = "MIT"
 keywords = ["nano", "xno", "mcp", "payments", "pay-per-call", "x402", "micropayments", "agent"]
@@ -37,7 +37,7 @@ exclude = ["tests*", "audits*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-markers = ["network: tests that hit the live rpc.nano.to node"]
+markers = ["network: tests that hit a live public Nano node"]
 # `license = "MIT"` is the SPDX string form (PEP 639), which setuptools reads
 # from 77.0 on; an older setuptools rejects it. Glama, and any index, reads the
 # license from here as well as from LICENSE.
