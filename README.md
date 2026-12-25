@@ -40,7 +40,7 @@ From a checkout, for development:
 ```bash
 uv venv .venv && source .venv/bin/activate
 uv pip install -e ".[dev]"
-# NANO_RPC_URL + NANO_RPC_KEY must be set for live read/send tests
+# live reads (balance, history) need no key; NANO_RPC_KEY is only for send / work_generate
 python -m pytest -m "not network"   # offline tests
 python -m pytest                    # includes live rpc.nano.to reads
 ```
@@ -63,7 +63,7 @@ docker build -t nano-mcp .
 docker run -i --rm nano-mcp
 ```
 
-Either way the server **starts with nothing configured** and lists all seven
+Either way the server **starts with nothing configured** and lists all nine
 tools, because that is the first thing a directory or a host asks it. The
 read-only tools work unconfigured; the tools that derive a payment address
 refuse until `NANO_PAYMENT_MASTER_SECRET` is set, naming it. No stand-in secret
@@ -74,9 +74,32 @@ To check that for yourself, exactly the way a directory does:
 
 ```bash
 python tools/directory_handshake.py -- nano-mcp
-# 7 tools: get_address, get_balance, get_history, pay_and_call, quote, quote_usd, verify_payment
+# 9 tools: get_address, get_balance, get_history, pay_and_call, plan_pay_from_usdc, quote, quote_usd, verify_block_multi, verify_payment
 # the handshake completed: a directory can start this server and list its tools
 ```
+
+### MCP host config
+
+The same command, as an MCP host (Claude Desktop, Cursor, any stdio client) takes it:
+
+```json
+{
+  "mcpServers": {
+    "nano-mcp": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "nano-mcp"]
+    }
+  }
+}
+```
+
+Without Docker, use `"command": "nano-mcp"` and no `args` after `pip install`.
+Optional environment: `NANO_RPC_URL` (default `https://rpc.nano.to`),
+`NANO_RPC_KEY` (only for sends and work generation), `NANO_PAYMENT_MASTER_SECRET`
+(only for the tools that derive payment addresses).
+
+Directory listing: `glama.json` names the maintainers for
+[Glama](https://glama.ai/mcp/servers), and the `Dockerfile` is the build it runs.
 
 ## Sending from a wallet (SDK)
 
@@ -249,3 +272,9 @@ L2 (a live funded on-chain send confirmed via rpc.nano.to) is recorded STUCK: no
 test wallet exists, and the money rules forbid seeking funds. Every real component is
 exercised end-to-end through a chain stub; the live-funded confirmation leg is written
 but not faked.
+
+## License
+
+MIT, see [LICENSE](LICENSE). The draft package under `draft/x402/` is written for
+the x402 project and declares that project's Apache-2.0 license in its own
+`package.json`.
