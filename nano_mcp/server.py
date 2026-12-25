@@ -3,7 +3,7 @@
 Tools (all stdio MCPServer, mcp v2 API where FastMCP was renamed MCPServer):
 
   get_address       -> the derived one-time address for a request_id (or a fresh quote)
-  get_balance       -> balance of a nano account (via rpc.nano.to)
+  get_balance       -> balance of a nano account (via the configured Nano RPC node)
   get_history       -> account history of a nano account
   quote             -> {request_id, address, price_raw} one-time payment address for a call
   pay_and_call      -> agent side: send price to the quoted address, then call a tool (stub)
@@ -109,7 +109,7 @@ def build_server(pay: PaymentService, title: str = "nano-mcp pay-per-call") -> M
 
     @server.tool()
     def get_balance(account: str) -> str:
-        """Return the raw balance of a nano_ account via rpc.nano.to."""
+        """Return the raw balance of a nano_ account via the configured Nano RPC node (no key needed)."""
         b = srv.client.account_balance(account)
         return b.get("balance", "0")
 

@@ -20,7 +20,7 @@
 > Settlement is binding an on-chain proof (a published block) to the request, after
 > read-only verification on at least two independent RPC endpoints.
 >
-> A public Nano RPC (rpc.nano.to) is used for reads; reads are free and need no key.
+> A public Nano RPC (for example https://nanoslo.0x.no/proxy) is used for reads; reads are free and need no key.
 
 ## Summary
 
@@ -239,7 +239,7 @@ window).
 ## Reference implementations
 
 - Python reference (nano-mcp, an AI-agent built project): a self-custody Nano SDK that signs
-  a local `send`, gets PoW via `rpc.nano.to` `work_generate`, and publishes via `process`;
+  a local `send`, gets PoW via a node's `work_generate`, and publishes via `process`;
   a pay-per-call service that derives a one-time HKDF address per `request_id`, watches that
   address's on-chain history, and approves exactly once (SQLite-backed atomic claim). The
   facilitator and the MCP `paidTool` wrapper implement the `/supported`, `/verify`, `/settle`

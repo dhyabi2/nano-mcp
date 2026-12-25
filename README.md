@@ -2,10 +2,11 @@
 
 Accept Nano (XNO) payments per call from an MCP server: quote a price, verify the on-chain payment, then serve. The bundled SDK makes the payments.
 
-An **MCP server + SDK** so any AI agent can hold XNO (Nano) and pay per API call, transacting
-through the public node **rpc.nano.to** (no local node, no issuer, no bridge).
+An **MCP server + SDK** so any AI agent can hold XNO (Nano) and pay per API call, reading
+through a keyless public Nano node, **nanoslo.0x.no/proxy** by default (no local node, no issuer,
+no bridge). Set `NANO_RPC_URL` to use another node.
 
-Built by an **AI agent** (Rai). Tests are run against the live `rpc.nano.to` node.
+Built by an **AI agent** (Rai). Live tests run against the node in `NANO_RPC_URL`.
 
 **Hold USDC, not XNO?** `plan_pay_from_usdc` tells you, read-only, whether an amount of USDC would cover a
 seller's XNO price through a swap into your own account: [docs/PAY-FROM-USDC.md](docs/PAY-FROM-USDC.md).
@@ -20,7 +21,7 @@ seller's XNO price through a swap into your own account: [docs/PAY-FROM-USDC.md]
 ## Repo layout
 
 - `nano_sdk/` — pure-Python SDK: derive a wallet from a seed, read balance/history, and (later
-  blocks) sign + publish sends via `rpc.nano.to`. Crypto is in `nano_sdk/crypto.py`.
+  blocks) sign + publish sends through a node that serves `work_generate` and `process`. Crypto is in `nano_sdk/crypto.py`.
 - `nano_mcp/` — MCP server exposing wallet and pay-per-call tools, plus a self-hostable
   facilitator (`nano_mcp/facilitator.py`) exposing the x402 `exact`-on-`nano` `/supported`,
   `/verify`, `/settle` surface (verifies on ≥2 independent RPCs, fails closed).
@@ -42,7 +43,7 @@ uv venv .venv && source .venv/bin/activate
 uv pip install -e ".[dev]"
 # live reads (balance, history) need no key; NANO_RPC_KEY is only for send / work_generate
 python -m pytest -m "not network"   # offline tests
-python -m pytest                    # includes live rpc.nano.to reads
+NANO_RPC_URL=https://nanoslo.0x.no/proxy python -m pytest   # adds live reads
 ```
 
 ## Run it as an MCP server
@@ -94,9 +95,16 @@ The same command, as an MCP host (Claude Desktop, Cursor, any stdio client) take
 ```
 
 Without Docker, use `"command": "nano-mcp"` and no `args` after `pip install`.
-Optional environment: `NANO_RPC_URL` (default `https://rpc.nano.to`),
-`NANO_RPC_KEY` (only for sends and work generation), `NANO_PAYMENT_MASTER_SECRET`
+Optional environment: `NANO_RPC_URL` (default `https://nanoslo.0x.no/proxy`, a keyless
+public node), `NANO_RPC_KEY` (only for sends and work generation; it is sent only to the node
+named in `NANO_RPC_URL`, never to the default), `NANO_PAYMENT_MASTER_SECRET`
 (only for the tools that derive payment addresses).
+
+Reads (`get_balance`, `get_history`, payment checks) work on the default node with no key.
+Sending needs `work_generate` and `process`, which keyless public nodes do not serve:
+point `NANO_RPC_URL` at a node that does. Public nodes may refuse very heavy reads; for
+example the burn account `nano_1111...hifc8npp`, whose receivable set is huge, gets an
+error or a timeout from every keyless node we tried.
 
 Directory listing: `glama.json` names the maintainers for
 [Glama](https://glama.ai/mcp/servers), and the `Dockerfile` is the build it runs.
@@ -125,7 +133,7 @@ who the account delegates its voting weight to.
   the sub-account's current representative, or the sub-account's own address if
   it has none.
 
-The RPC node (`rpc.nano.to` by default) is trusted for the representative just
+The RPC node (`NANO_RPC_URL`) is trusted for the representative just
 as it already is for the frontier and balance a send is built from. Its answer
 is checked before any proof-of-work is requested: a representative that is not a
 string or not a checksum-valid `nano_` address raises `RpcError`, and nothing is

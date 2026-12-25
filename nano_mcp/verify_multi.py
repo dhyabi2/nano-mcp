@@ -24,10 +24,10 @@ import sys
 import urllib.request
 
 DEFAULT_NODES = (
-    "https://rpc.nano.to",
+    "https://nanoslo.0x.no/proxy",
     "https://node.somenano.com/proxy",
     "https://rainstorm.city/api",
-    "https://nanoslo.0x.no/proxy",
+    "https://app.natrium.io/api",
 )
 _HEX64 = re.compile(r"[0-9A-Fa-f]{64}")
 _ALPHA = "13456789abcdefghijkmnopqrstuwxyz"

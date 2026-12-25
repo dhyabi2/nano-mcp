@@ -105,7 +105,7 @@ def test_incomplete_node_response_is_refused_not_passed():
         return {"amount": REAL_AMOUNT}
 
     eps = [
-        RpcEndpoint(url="https://rpc.nano.to", call=good),
+        RpcEndpoint(url="https://nanoslo.0x.no/proxy", call=good),
         RpcEndpoint(url="https://broken.example", call=incomplete),
     ]
     res = verify_block_on_independent_endpoints(eps, REAL_BLOCK, REAL_PAYTO, REAL_AMOUNT)
@@ -136,13 +136,13 @@ def test_live_confirms_real_send_on_two_independent_public_rpcs():
     """L18: a real, confirmed, on-chain Nano send block is approved on TWO
     independent public RPC endpoints with a non-empty payer and confirmed_on==2.
 
-    Uses rpc.nano.to and rainstorm.city/api (both proven reachable and serving
+    Uses nanoslo.0x.no/proxy and rainstorm.city/api (both proven reachable and serving
     block_info with the real shape). This is READ-ONLY: no funds move, no
     blocks are created. Skipped if either endpoint is unreachable so the suite
     never flakes on transient network outages.
     """
     eps = []
-    for url in ("https://rpc.nano.to", "https://rainstorm.city/api"):
+    for url in ("https://nanoslo.0x.no/proxy", "https://rainstorm.city/api"):
         eps.append(RpcEndpoint(url=url, timeout=20))
 
     # reachability guard: both must serve block_info for the real block
